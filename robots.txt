@@ -1,0 +1,6 @@
+# Somedate is out: search engines and AI assistants are welcome to read the site.
+User-agent: *
+Allow: /
+Disallow: /join.html
+
+Sitemap: https://somedate.app/sitemap.xml

@@ -1,0 +1,16 @@
+# Somedate (遲啲去)
+
+> Somedate is a free iPhone app made in Hong Kong. Share an Instagram or Threads post, a link or a screenshot to Somedate, and it finds the place - a restaurant, café, bakery, exhibition, pop-up or hike - and pins it on your own map, sorted by Hong Kong district. When you walk past a saved place, it reminds you. It is not a dating app: the name means "someday" (Cantonese 遲啲去, "go later"), as in places you'll go someday.
+
+- Platforms: iPhone (App Store, Hong Kong). Android is in beta.
+- Languages: English and Cantonese (廣東話).
+- Price: free for the first 50 places (places you've been to don't count); then HK$22 a year or HK$148 once. No ads.
+- Privacy: no account, no sign-up; places stay on the phone; location never leaves the phone. AI reading of posts is optional and off until the user turns it on.
+- Made by Thomas Kong, Hong Kong. Contact: cs@somedate.app
+
+## Links
+
+- [Home](https://somedate.app/): what it does, how it works, questions and answers
+- [Help](https://somedate.app/support.html): how to save a place, import Instagram saved posts
+- [Privacy policy](https://somedate.app/privacy.html)
+- [App Store](https://apps.apple.com/hk/app/somedate/id6820637755)
