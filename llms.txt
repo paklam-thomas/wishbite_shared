@@ -1,6 +1,6 @@
 # Somedate (遲啲去)
 
-The app that gets you to actually go. (遲啲去，就真係去。)
+Somedate – the app that gets you to actually go there. (遲啲去，唔係齋講。)
 
 > Somedate is a free iPhone app made in Hong Kong. Share an Instagram or Threads post, a link or a screenshot to Somedate, and it finds the place - a restaurant, café, bakery, exhibition, pop-up or hike - and pins it on your own map, sorted by Hong Kong district. When you walk past a saved place, it reminds you. It is not a dating app: the name means "someday" (Cantonese 遲啲去, "go later"), as in places you'll go someday.
 
