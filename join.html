@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-NmG657p3AsnJMGwneNvdSI4ob800NHim6z+FbrqfSNs='; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Join a list on Somedate · 遲啲去</title>
@@ -68,8 +70,12 @@ h1 { margin: 0; font-size: 28px; line-height: 1.2; text-wrap: balance; overflow-
 </main>
 <script>
 (function () {
+  if (window.top !== window.self) return;  // not inside another site's frame (no tricking a tap on Open)
   var q = new URLSearchParams(location.search);
-  var code = q.get("c") || "", list = q.get("n") || "", from = q.get("f") || "";
+  // the list's name and who sent it come from the link, so anyone can write them: plain text only (textContent,
+  // never HTML), 60 letters at most like the app, and no hidden or right-to-left control characters
+  var plain = function (v) { return (v || "").replace(/[\u0000-\u001f\u007f-\u009f\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, "").slice(0, 60); };
+  var code = q.get("c") || "", list = plain(q.get("n")), from = plain(q.get("f"));
   // a list on Somedate's own server (1.5.0): <list>.<invite>.<key> after # - browsers never send that part, and
   // this page only hands it on to the app
   var hash = location.hash.slice(1);
