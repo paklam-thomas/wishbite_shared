@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-NmG657p3AsnJMGwneNvdSI4ob800NHim6z+FbrqfSNs='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-UIKqB/Q37T7fh8wgPoMa/rekp4OFGvfip0ANYsf5iVY='; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Join a list on Somedate · 遲啲去</title>
-<meta name="description" content="Someone shared a Somedate list of places to go with you. Open it on your iPhone to join.">
+<meta name="description" content="Someone shared a Somedate list of places to go with you. Open it on your phone to join.">
 <meta property="og:title" content="Join my list on Somedate · 遲啲去">
-<meta property="og:description" content="A shared list of places to go. Tap to open it in Somedate on your iPhone.">
+<meta property="og:description" content="A shared list of places to go. Tap to open it in Somedate on your phone.">
 <meta property="og:image" content="https://somedate.app/og.png">
 <meta property="og:site_name" content="Somedate">
 <meta name="theme-color" content="#2b2550">
@@ -50,7 +50,7 @@ h1 { margin: 0; font-size: 28px; line-height: 1.2; text-wrap: balance; overflow-
   <h1 id="title"></h1>
   <p class="sub" id="sub"></p>
 
-  <div id="iphone" hidden style="width:100%;display:flex;flex-direction:column;gap:10px">
+  <div id="app" hidden style="width:100%;display:flex;flex-direction:column;gap:10px">
     <a class="btn go" id="open" href="#"></a>
     <p class="tip" id="tip" hidden></p>
     <button class="btn ghost" id="noApp" type="button"></button>
@@ -83,6 +83,8 @@ h1 { margin: 0; font-size: 28px; line-height: 1.2; text-wrap: balance; overflow-
   var zh = /^zh/i.test(navigator.language || "");
   var ua = navigator.userAgent || "";
   var iOS = /iPhone|iPod|iPad/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  // Android joins only lists on Somedate's server (iCloud's can't be opened there)
+  var android = !iOS && /Android/.test(ua) && server;
   var inApp = /Instagram|FBAN|FBAV|FB_IAB|Threads|Line\/|MicroMessenger/.test(ua);
 
   // English, and Cantonese for a phone set to Chinese (drafts - see the app's Localizable.strings for the voice)
@@ -92,12 +94,12 @@ h1 { margin: 0; font-size: 28px; line-height: 1.2; text-wrap: balance; overflow-
     sub: "一齊儲想去嘅地方。大家加嘅地方，兩部電話都見到。",
     open: "用 Somedate 打開",
     noApp: "未有 Somedate？",
-    s1: "喺 App Store 免費下載 Somedate · 遲啲去。",
+    s1: android ? "Android 版遲啲去測試緊：email cs@somedate.app 就可以免費試用。" : "喺 App Store 免費下載 Somedate · 遲啲去。",
     s2: "打開一次 Somedate。",
     s3: "返嚟呢版，撳「用 Somedate 打開」。",
-    tip: "冇反應？撳右上角 ··· › 用瀏覽器打開，再試一次。",
+    tip: android ? "冇反應？撳上面 ⋮ › 用 Chrome 打開，再試一次。" : "冇反應？撳右上角 ··· › 用瀏覽器打開，再試一次。",
     small: server ? "" : "你部 iPhone 要登入咗 iCloud。",
-    other: server ? "Android 版 Somedate 就快推出。而家喺有 Somedate 嘅 iPhone 打開呢條 Link 就可以加入。" : "Somedate 係 iPhone App。喺你部 iPhone 打開呢條 Link 先可以加入。",
+    other: server ? "喺有 Somedate 嘅 iPhone 或者 Android 手機打開呢條 Link 就可以加入。" : "呢個清單要用 iPhone 加入。喺你部 iPhone 打開呢條 Link。",
     copy: "複製 Link", copied: "複製咗",
     broken: "呢條 Link 唔完整。叫對方再 send 過個邀請。"
   } : {
@@ -106,12 +108,12 @@ h1 { margin: 0; font-size: 28px; line-height: 1.2; text-wrap: balance; overflow-
     sub: "A shared list of places to go. What either of you adds shows on both phones.",
     open: "Open in Somedate",
     noApp: "Don't have Somedate yet?",
-    s1: "Get Somedate · 遲啲去 from the App Store (free).",
+    s1: android ? "Somedate for Android is in beta: email cs@somedate.app to try it (free)." : "Get Somedate · 遲啲去 from the App Store (free).",
     s2: "Open Somedate once.",
     s3: "Come back to this page and tap Open in Somedate.",
-    tip: "Nothing happens? Tap ··· at the top › Open in browser, then try again.",
+    tip: android ? "Nothing happens? Tap ⋮ at the top › Open in Chrome, then try again." : "Nothing happens? Tap ··· at the top › Open in browser, then try again.",
     small: server ? "" : "You'll need to be signed in to iCloud on your iPhone.",
-    other: server ? "Somedate for Android is on its way. For now, open this link on an iPhone with Somedate to join." : "Somedate is an iPhone app. Open this link on your iPhone to join.",
+    other: server ? "Open this link on an iPhone or Android phone with Somedate to join." : "This list is joined on an iPhone. Open this link on your iPhone.",
     copy: "Copy link", copied: "Copied",
     broken: "This link isn't complete. Ask for a new invite."
   };
@@ -123,7 +125,7 @@ h1 { margin: 0; font-size: 28px; line-height: 1.2; text-wrap: balance; overflow-
   if (!server && !/^[A-Za-z0-9_-]{1,199}$/.test(code)) { set("sub", t.broken); return; }
   set("sub", t.sub);
 
-  if (!iOS) {
+  if (!iOS && !android) {
     document.getElementById("other").hidden = false;
     set("otherText", t.other);
     var copy = document.getElementById("copy");
@@ -135,10 +137,16 @@ h1 { margin: 0; font-size: 28px; line-height: 1.2; text-wrap: balance; overflow-
     return;
   }
 
-  document.getElementById("iphone").hidden = false;
+  document.getElementById("app").hidden = false;
   var open = document.getElementById("open");
   open.textContent = t.open;
-  open.href = "wishbite://join?" + q.toString() + (server ? "#" + hash : "");  // the app's own address: works from any browser, Instagram's too
+  // the app's own address: works from any browser, Instagram's too (Android: the app's wishbite://join too - an
+  // intent:// address would carry the key outside the #); only what was checked above goes into it
+  var pass = new URLSearchParams();
+  if (list) pass.set("n", list);
+  if (from) pass.set("f", from);
+  if (!server) pass.set("c", code);
+  open.href = "wishbite://join?" + pass.toString() + (server ? "#" + hash : "");
   set("noApp", t.noApp); set("s1", t.s1); set("s2", t.s2); set("s3", t.s3); set("small", t.small);
   var tip = document.getElementById("tip");
   tip.textContent = t.tip;
