@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.thomaskong.somedate",
+      "sha256_cert_fingerprints": [
+        "49:16:23:80:8C:42:B4:46:60:91:2C:9F:8A:86:8F:40:FD:0C:E1:C3:B9:D6:6A:6F:E6:59:2D:20:37:F5:C7:66",
+        "0A:49:9F:AE:99:29:74:42:67:06:1E:F5:F2:59:79:67:40:D1:09:96:E9:71:B3:79:75:32:7A:C6:9B:17:2D:27"
+      ]
+    }
+  }
+]
