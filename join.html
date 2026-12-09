@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-0OlvLYxZcWEAMQrO6ZRW1PtFYswuBMHsI3Boi3bzGyo='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-uj0GXqp8GVb6b9kxDWoEsESdIKepkGi0N4/SsRG7h3Q='; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Join a list on Somedate · 遲啲去</title>
@@ -77,9 +77,10 @@ h1 { margin: 0; font-size: 28px; line-height: 1.2; text-wrap: balance; overflow-
   var plain = function (v) { return (v || "").replace(/[\u0000-\u001f\u007f-\u009f\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, "").slice(0, 60); };
   var code = q.get("c") || "", list = plain(q.get("n")), from = plain(q.get("f"));
   // when the invite ends (Unix seconds, from the app): past it, only "expired" - by this phone's clock, nothing is
-  // asked of a server. The app still checks for real when someone joins.
+  // asked of a server. The app still checks for real when someone joins. No end: a test build's link from before
+  // 2026-12-09 (Kong: expire them all) - expired too.
   var ends = /^[0-9]{9,11}$/.test(q.get("e") || "") ? Number(q.get("e")) : 0;
-  var expired = ends > 0 && Date.now() / 1000 >= ends;
+  var expired = Date.now() / 1000 >= ends;
   // a list on Somedate's own server (1.5.0): <list>.<invite>.<key> after # - browsers never send that part, and
   // this page only hands it on to the app
   var hash = location.hash.slice(1);
