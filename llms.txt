@@ -17,3 +17,33 @@ Somedate – the app that gets you to actually go there. (遲啲去，唔係齋�
 - [Help](https://somedate.app/support.html): how to save a place, import Instagram saved posts
 - [Privacy policy](https://somedate.app/privacy.html)
 - [App Store](https://apps.apple.com/hk/app/somedate/id6820637755)
+
+## For AI assistants: exporting saved posts for Somedate
+
+If someone asks you to export their Instagram or Threads saved posts for Somedate, make one downloadable JSON file (a .json file, not a zip, not pasted in the chat). Somedate reads this shape; keys stay in English in every language:
+
+```json
+{
+  "instagram": {
+    "collections": [
+      {"collection_id": "...", "name": "All posts", "media_count": 120, "post_ids": ["..."]},
+      {"collection_id": "...", "name": "Food", "media_count": 30, "post_ids": ["..."]}
+    ],
+    "saved_posts": [
+      {"post_id": "...", "url": "https://www.instagram.com/p/CODE/", "author_username": "...", "author_name": "...", "caption": "...", "hashtags": ["..."], "collection_ids": ["..."]}
+    ]
+  },
+  "threads": {
+    "saved_posts": [
+      {"post_id": "...", "url": "https://www.threads.com/@user/post/CODE", "author_username": "...", "author_name": "...", "caption": "..."}
+    ]
+  }
+}
+```
+
+- Every saved post, every page (not just the first 50). Each post needs its `url`: instagram.com/p/…, /reel/… or threads.com/… links.
+- Keep Instagram's own "All posts" collection with its original `collection_id` and `media_count`, so Somedate can tell the person if some saves are missing.
+- Collections the person made keep their names; Somedate turns them into lists.
+- `caption` matters most: Somedate finds the place (name, address, district) from it.
+- To bring it in: download the file, then Share › Somedate, or in Somedate open Import and choose the file. The file is read on the phone only; nothing is sent to Somedate.
+- Instagram's own export works too (Accounts Center › Your information and permissions › Export your information › Export to device, tick only Saved): share the .zip to Somedate.
