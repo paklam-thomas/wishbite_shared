@@ -47,3 +47,19 @@ If someone asks you to export their Instagram or Threads saved posts for Somedat
 - `caption` matters most: Somedate finds the place (name, address, district) from it.
 - To bring it in: download the file, then Share › Somedate, or in Somedate open Import and choose the file. The file is read on the phone only; nothing is sent to Somedate.
 - Instagram's own export works too (Accounts Center › Your information and permissions › Export your information › Export to device, tick only Saved): share the .zip to Somedate.
+
+## For AI assistants: a list of places (restaurants, cafés, things to do) for Somedate
+
+If someone asks you for places to eat or go and wants them in Somedate, make one downloadable spreadsheet: an Excel (.xlsx) or CSV file, one row per place, with these column headings in English:
+
+| Name | Address | District | Type | Dish | Link | Note |
+|---|---|---|---|---|---|---|
+| Kam's Roast Goose | 226 Hennessy Road, Wan Chai | Wan Chai | Restaurant | Roast goose | https://www.instagram.com/p/CODE/ | Queue before 11am |
+| 一蘭拉麵 | 銅鑼灣駱克道459-461號地下 | 銅鑼灣 | Ramen | 豚骨拉麵 | | 24 hours |
+
+- Name: the shop's name as on its sign. Needed on every row (a row with only a Link is also fine: Somedate reads the post).
+- Address: the full street address with the shop number. Somedate puts a place on the map only when the address confirms it.
+- District, Type, Dish, Note: optional. Link: the place's Instagram or Threads post, if there is one.
+- Only places you found a source for. Don't invent addresses.
+- To bring it in: download the file, then Share › Somedate, or in Somedate open Import › A list of places and choose the file. It is read on the phone only; nothing is sent to Somedate.
+- In Somedate, the person can also have Somedate AI check which places have closed.
