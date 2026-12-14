@@ -138,6 +138,14 @@ html:not([lang="zh-HK"]) [data-zh], html[lang="zh-HK"] [data-en] { display: none
 .paper h4 { margin: 14px 0 4px; font-size: 17px; color: #CF3A61; }
 .paper h5 { margin: 10px 0 2px; font-size: 15px; }
 .paper p { margin: 0; color: #3a3a3c; }
+/* which heading is for which (templates): the example in the size it has in the document */
+.levels { display: grid; grid-template-columns: max-content 1fr; gap: 10px 18px; align-items: baseline; margin: 12px 0; padding: 16px 18px;
+  border-radius: 14px; background: rgba(255,255,255,.05); }
+.levels dt { color: var(--muted); font-size: 14px; }
+.levels dd { margin: 0; color: var(--soft); }
+.levels .h1 { font-size: 22px; font-weight: 700; color: var(--text); }
+.levels .h2 { font-size: 17px; font-weight: 700; color: var(--rose-soft); }
+.levels .h3 { font-size: 15px; font-weight: 700; color: var(--text); }
 .photo-here { margin: 4px 0 6px; padding: 18px; border: 2px dashed #c7c7cc; border-radius: 10px; color: #8e8e93; text-align: center; font-size: 13px; }
 .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 999px;

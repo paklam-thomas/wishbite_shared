@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#232859">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="icon" href="/icon.png">
-<link rel="stylesheet" href="style.css?v=20261214">  <!-- bump ?v= when style.css or site.js changes: browsers keep the old ones 10 minutes -->
+<link rel="stylesheet" href="style.css?v=20261214b">  <!-- bump ?v= when style.css or site.js changes: browsers keep the old ones 10 minutes -->
 </head>
 <body>
 <div class="sky" aria-hidden="true"></div>
@@ -105,18 +105,18 @@
 
   <div class="topic">
     <h2 data-en>How Somedate reads a document</h2><h2 data-zh>遲啲去點讀一份文件</h2>
-    <ul class="ticks" data-en>
-      <li><b>Biggest heading:</b> My trip</li>
-      <li><b>Big heading:</b> Day 1</li>
-      <li><b>Heading:</b> Lab Made</li>
-      <li><b>Under it:</b> photo, Address, Type, Dish, Note</li>
-    </ul>
-    <ul class="ticks" data-zh>
-      <li><b>最大標題：</b>我的行程</li>
-      <li><b>大標題：</b>第 1 天</li>
-      <li><b>標題：</b>Lab Made</li>
-      <li><b>標題下面：</b>相、地址、類型、必食、備註</li>
-    </ul>
+    <dl class="levels" data-en>
+      <dt>Biggest heading</dt><dd><span class="h1">My trip</span></dd>
+      <dt>Big heading</dt><dd><span class="h2">Day 1</span></dd>
+      <dt>Heading</dt><dd><span class="h3">Lab Made</span></dd>
+      <dt>Under it</dt><dd>photo, Address, Type, Dish, Note</dd>
+    </dl>
+    <dl class="levels" data-zh>
+      <dt>最大標題</dt><dd><span class="h1">我的行程</span></dd>
+      <dt>大標題</dt><dd><span class="h2">第 1 天</span></dd>
+      <dt>標題</dt><dd><span class="h3">Lab Made</span></dd>
+      <dt>標題下面</dt><dd>相、地址、類型、必食、備註</dd>
+    </dl>
     <p data-en>Once it's read, you can choose to keep the whole trip in one list, or put each day in its own list.</p>
     <p data-zh>讀完後你可以選擇將行程放埋同一個清單，定係唔同日子放係唔同清單</p>
   </div>
