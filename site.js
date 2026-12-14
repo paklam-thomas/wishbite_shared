@@ -97,3 +97,48 @@
     if (!started && seen[0].isIntersecting) { started = true; play(0, true); }
   }, { threshold: .5 }).observe(story);
 })();
+
+// Templates: "Copy the table" / "Copy the layout" put the template on the clipboard as a plain table or headings and
+// lines (HTML, so Excel / Sheets fill the columns and Word / Docs keep Heading 1-3), with tab-separated text for
+// anything that only takes plain text. Nothing leaves the page.
+(function () {
+  var buttons = document.querySelectorAll("[data-copy]");
+  if (!buttons.length) return;
+  function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function parts(id) {
+    var el = document.getElementById(id), html = "", text = "";
+    if (el.tagName === "TABLE") {
+      el.querySelectorAll("tr").forEach(function (tr) {
+        var cells = Array.prototype.map.call(tr.children, function (c) { return c.textContent; });
+        html += "<tr>" + cells.map(function (c) { return "<td>" + esc(c) + "</td>"; }).join("") + "</tr>";
+        text += cells.join("\t") + "\n";
+      });
+      return { html: "<table>" + html + "</table>", text: text };
+    }
+    Array.prototype.forEach.call(el.children, function (c) {
+      if (c.hasAttribute("data-nocopy")) return;
+      var level = c.getAttribute("data-level"), words = c.textContent;
+      html += level ? "<h" + level + ">" + esc(words) + "</h" + level + ">" : "<p>" + esc(words) + "</p>";
+      text += words + "\n";
+    });
+    return { html: html, text: text };
+  }
+  buttons.forEach(function (b) {
+    var label = b.textContent;
+    b.addEventListener("click", function () {
+      var p = parts(b.dataset.copy), done = function () {
+        b.textContent = document.documentElement.lang === "zh-HK" ? "已複製 ✓" : "Copied ✓";
+        b.setAttribute("data-done", "");
+        setTimeout(function () { b.textContent = label; b.removeAttribute("data-done"); }, 2200);
+      };
+      var html = "<html><body>" + p.html + "</body></html>";
+      if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
+        navigator.clipboard.write([new ClipboardItem({
+          "text/html": new Blob([html], { type: "text/html" }), "text/plain": new Blob([p.text], { type: "text/plain" })
+        })]).then(done, function () { navigator.clipboard.writeText(p.text).then(done); });
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(p.text).then(done);
+      }
+    });
+  });
+})();

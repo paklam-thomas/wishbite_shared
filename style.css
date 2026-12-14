@@ -126,3 +126,24 @@ html:not([lang="zh-HK"]) [data-zh], html[lang="zh-HK"] [data-en] { display: none
 .story[data-step="0"] li:nth-child(1), .story[data-step="1"] li:nth-child(2),
 .story[data-step="2"] li:nth-child(3), .story[data-step="3"] li:nth-child(4) { color: var(--rose-soft); background: rgba(232,77,115,.16); }
 @media (prefers-reduced-motion: reduce) { .story .sheet, .story .pin { transform: none !important; } }
+
+/* Templates (2026-12-14): a sheet and a document page shown as they'll look, and their two ways out */
+.sheetview { margin: 14px 0 0; overflow-x: auto; border-radius: 12px; border: 1px solid var(--card-line); -webkit-overflow-scrolling: touch; }
+.sheetview table { border-collapse: collapse; font-size: 13px; min-width: 640px; width: 100%; background: #fff; color: #1d1d1f; }
+.sheetview th, .sheetview td { border: 1px solid #dcdce3; padding: 6px 8px; text-align: left; white-space: nowrap; }
+.sheetview th { background: #f1f0f6; font-weight: 700; }
+.paper { margin: 14px 0 0; padding: 20px 22px; border-radius: 12px; background: #fff; color: #1d1d1f; font-size: 14px; line-height: 1.5;
+  max-height: 340px; overflow: auto; }
+.paper h3 { margin: 0 0 6px; font-size: 22px; }
+.paper h4 { margin: 14px 0 4px; font-size: 17px; color: #CF3A61; }
+.paper h5 { margin: 10px 0 2px; font-size: 15px; }
+.paper p { margin: 0; color: #3a3a3c; }
+.photo-here { margin: 4px 0 6px; padding: 18px; border: 2px dashed #c7c7cc; border-radius: 10px; color: #8e8e93; text-align: center; font-size: 13px; }
+.btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 999px;
+  background: var(--rose); color: #fff; font: inherit; font-weight: 700; font-size: 15px; text-decoration: none; border: 0; cursor: pointer; }
+.btn.ghost { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1.5px var(--card-line); }
+.btn.ghost[data-done] { color: var(--rose-soft); box-shadow: inset 0 0 0 1.5px var(--rose-soft); }
+.numbered { margin: 8px 0 12px; padding-left: 22px; color: var(--soft); }
+.numbered li { margin: 6px 0; padding-left: 4px; }
+.numbered b { color: var(--text); }

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trip templates · Somedate 遲啲去</title>
+<meta name="description" content="Plan a trip with friends in Google Sheets or Docs, then send it to Somedate: every place lands on your map. Free Excel and Word templates.">
+<meta name="theme-color" content="#232859">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/icon.png">
+<link rel="stylesheet" href="style.css?v=20261214">  <!-- bump ?v= when style.css or site.js changes: browsers keep the old ones 10 minutes -->
+</head>
+<body>
+<div class="sky" aria-hidden="true"></div>
+<canvas id="stars" aria-hidden="true"></canvas>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="./"><img src="icon.png" alt="">Somedate <small>遲啲去</small></a>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-set="en" aria-pressed="true">EN</button>
+      <button type="button" data-set="zh-HK" aria-pressed="false">粵</button>
+    </div>
+  </div>
+</header>
+
+<!-- 2026-12-14 (Kong): people plan trips together in Google Sheets and Docs. Two ways in: download the Excel / Word
+     file, or copy the template and paste it into Excel, Word, Google Sheets or Docs (the copy carries the table and
+     the headings). Laid out the way the app reads them (App/SheetImport.swift, App/DocPlaces.swift); the files are the
+     app's own (App/Templates, made by tools/templates.py). Nothing here is sent anywhere. -->
+<main class="wrap">
+  <p class="kicker" data-en>Templates</p><p class="kicker" data-zh>範本</p>
+  <h1 data-en>Plan a trip together</h1><h1 data-zh>一齊計劃行程</h1>
+  <p class="lead" data-en>Plan in Google Sheets or Docs with friends, then send it to Somedate. Every place lands on your map.</p>
+  <p class="lead" data-zh>喺 Google 試算表或者文件同朋友一齊計，計好 send 去遲啲去，每個地方都會釘喺你嘅地圖。</p>
+
+  <div class="topic" id="sheet">
+    <h2 data-en>Spreadsheet</h2><h2 data-zh>試算表</h2>
+    <p data-en>A list of places. For Excel, Google Sheets or Numbers.</p>
+    <p data-zh>一張地方清單。Excel、Google 試算表、Numbers 都用得。</p>
+    <div class="sheetview" data-en><table id="sheet-en">
+      <tr><th>Name</th><th>Address</th><th>District</th><th>Type</th><th>Dish</th><th>Link</th><th>Note</th></tr>
+      <tr><td>Lab Made</td><td>6 Brown Street, Tai Hang</td><td>Tai Hang</td><td>Dessert</td><td>Sesame ice cream</td><td></td><td>Go on a weekday</td></tr>
+      <tr><td>Kam's Roast Goose</td><td>226 Hennessy Road, Wan Chai</td><td>Wan Chai</td><td>Restaurant</td><td>Roast goose</td><td></td><td></td></tr>
+      <tr><td>Mido Cafe</td><td>63 Temple Street, Yau Ma Tei</td><td>Yau Ma Tei</td><td>Café</td><td></td><td></td><td>Window seats upstairs</td></tr>
+    </table></div>
+    <div class="sheetview" data-zh><table id="sheet-zh">
+      <tr><th>店名</th><th>地址</th><th>地區</th><th>類型</th><th>必食</th><th>連結</th><th>備註</th></tr>
+      <tr><td>Lab Made</td><td>大坑布朗街6號</td><td>大坑</td><td>甜品</td><td>芝麻雪糕</td><td></td><td>平日去</td></tr>
+      <tr><td>甘牌燒鵝</td><td>灣仔軒尼詩道226號</td><td>灣仔</td><td>餐廳</td><td>燒鵝</td><td></td><td></td></tr>
+      <tr><td>美都餐室</td><td>油麻地廟街63號</td><td>油麻地</td><td>咖啡店</td><td></td><td></td><td>樓上窗邊位</td></tr>
+    </table></div>
+    <div class="btns" data-en>
+      <a class="btn" href="templates/somedate-places.xlsx" download="Somedate places.xlsx">Download Excel</a>
+      <button type="button" class="btn ghost" data-copy="sheet-en">Copy the table</button>
+    </div>
+    <div class="btns" data-zh>
+      <a class="btn" href="templates/somedate-places-zh.xlsx" download="Somedate 地方清單.xlsx">下載 Excel</a>
+      <button type="button" class="btn ghost" data-copy="sheet-zh">複製表格</button>
+    </div>
+  </div>
+
+  <div class="topic" id="document">
+    <h2 data-en>Document, with photos</h2><h2 data-zh>文件（可以貼相）</h2>
+    <p data-en>A day-by-day plan: paste food and spot photos under each place. For Word or Google Docs.</p>
+    <p data-zh>逐日嘅行程：食物同景點嘅相直接貼喺每個地方下面。Word、Google 文件都用得。</p>
+    <div class="paper" id="doc-en" data-en>
+      <h3 data-level="1">My trip</h3>
+      <h4 data-level="2">Day 1</h4>
+      <h5 data-level="3">Lab Made</h5>
+      <div class="photo-here" data-nocopy>📷 Paste a photo here</div>
+      <p>Address: 6 Brown Street, Tai Hang</p>
+      <p>Type: Dessert</p>
+      <p>Dish: Sesame ice cream</p>
+      <p>Note: Go on a weekday - the queue is shorter.</p>
+      <h5 data-level="3">Kam's Roast Goose</h5>
+      <p>Address: 226 Hennessy Road, Wan Chai</p>
+      <p>Dish: Roast goose</p>
+      <h4 data-level="2">Day 2</h4>
+      <h5 data-level="3">Mido Cafe</h5>
+      <p>Address: 63 Temple Street, Yau Ma Tei</p>
+      <p>Type: Café</p>
+    </div>
+    <div class="paper" id="doc-zh" data-zh>
+      <h3 data-level="1">我的行程</h3>
+      <h4 data-level="2">第 1 天</h4>
+      <h5 data-level="3">Lab Made</h5>
+      <div class="photo-here" data-nocopy>📷 喺度貼相</div>
+      <p>地址：大坑布朗街6號</p>
+      <p>類型：甜品</p>
+      <p>必食：芝麻雪糕</p>
+      <p>備註：平日去，排隊較短。</p>
+      <h5 data-level="3">甘牌燒鵝</h5>
+      <p>地址：灣仔軒尼詩道226號</p>
+      <p>必食：燒鵝</p>
+      <h4 data-level="2">第 2 天</h4>
+      <h5 data-level="3">美都餐室</h5>
+      <p>地址：油麻地廟街63號</p>
+      <p>類型：咖啡店</p>
+    </div>
+    <div class="btns" data-en>
+      <a class="btn" href="templates/somedate-trip-plan.docx" download="Somedate trip plan.docx">Download Word</a>
+      <button type="button" class="btn ghost" data-copy="doc-en">Copy the layout</button>
+    </div>
+    <div class="btns" data-zh>
+      <a class="btn" href="templates/somedate-trip-plan-zh.docx" download="Somedate 行程.docx">下載 Word</a>
+      <button type="button" class="btn ghost" data-copy="doc-zh">複製格式</button>
+    </div>
+  </div>
+
+  <div class="topic" id="friends">
+    <h2 data-en>Plan with friends</h2><h2 data-zh>同朋友一齊計</h2>
+    <ol class="numbered" data-en>
+      <li><b>Download</b> a template, or <b>copy</b> it and paste it into a new sheet or document.</li>
+      <li>To plan together, put it in <b>Google Drive</b> (Sheets or Docs) and <b>Share</b> it so friends can edit.</li>
+      <li>When the plan's ready: <b>File › Download › Microsoft Excel</b> or <b>Word</b>. In the Google app on iPhone: <b>⋯ › Share &amp; export › Send a copy</b>.</li>
+      <li>Open the file › <b>Share › Somedate</b>. Every place lands on your map.</li>
+    </ol>
+    <ol class="numbered" data-zh>
+      <li><b>下載</b> 範本，或者 <b>複製</b> 之後貼落一份新嘅試算表或文件。</li>
+      <li>想同朋友一齊計：放上 <b>Google 雲端硬碟</b>（試算表或文件），再 <b>共用</b> 俾朋友改。</li>
+      <li>計好之後：<b>檔案 › 下載 › Microsoft Excel</b> 或 <b>Word</b>。iPhone 嘅 Google App：<b>⋯ › 分享和匯出 › 傳送副本</b>。</li>
+      <li>打開個檔案 › <b>分享 › 遲啲去</b>，每個地方都會釘喺你嘅地圖。</li>
+    </ol>
+    <p class="muted" data-en>A PDF works too, but brings no photos. Somedate reads the file on your iPhone: nothing is uploaded.</p>
+    <p class="muted" data-zh>PDF 都得，不過唔會帶埋相。遲啲去喺你部 iPhone 度讀個檔案，唔會上載。</p>
+  </div>
+
+  <div class="topic">
+    <h2 data-en>How Somedate reads a document</h2><h2 data-zh>遲啲去點讀一份文件</h2>
+    <ul class="ticks" data-en>
+      <li>Each place is a <b>heading</b></li>
+      <li>A day can be a bigger heading: each day can become its own list</li>
+      <li>Photos go right under the place's heading</li>
+      <li>Lines like <b>Address:</b>, <b>Type:</b>, <b>Dish:</b>, <b>Link:</b>, <b>Note:</b> fill it in</li>
+      <li>A city in the title (“Tokyo trip”) is where its places are looked up</li>
+    </ul>
+    <ul class="ticks" data-zh>
+      <li>每個地方一個 <b>標題</b></li>
+      <li>每日可以用大啲嘅標題，每日都可以變成一個清單</li>
+      <li>相貼喺地方標題下面</li>
+      <li><b>地址：</b>、<b>類型：</b>、<b>必食：</b>、<b>連結：</b>、<b>備註：</b> 呢啲會讀落去</li>
+      <li>標題有城市（「東京之旅」）就會喺嗰度搵地方</li>
+    </ul>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span data-en>© 2026 Thomas Kong · Made in Hong Kong</span><span data-zh>© 2026 Thomas Kong · 香港製造</span>
+    <nav>
+      <a href="./" data-en>Home</a><a href="./" data-zh>主頁</a>
+      <a href="support.html" data-en>Help</a><a href="support.html" data-zh>幫助</a>
+      <a href="privacy.html" data-en>Privacy</a><a href="privacy.html" data-zh>私隱政策</a>
+    </nav>
+  </div>
+</footer>
+<script src="site.js?v=20261214"></script>
+</body>
+</html>
